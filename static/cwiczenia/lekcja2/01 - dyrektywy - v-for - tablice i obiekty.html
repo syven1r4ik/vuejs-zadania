@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div style="display: flex; justify-content: space-around;">
+            <div>
+                <h3>czesc 1: iteracja po tablicach (v-for)</h3>
+                <h4>Petla po prostych tablicach:</h4>
+                <ul>
+                    <li v-for="(item, id) in array" :key="id">{{item}}</li>
+                </ul>
+                <h4>Tablica z indeksem (item,i):</h4>
+                <ul>
+                    <li v-for="(item, id) in array2" :key="id">{{id}}: {{item}}</li>
+                </ul>
+                <h4>Petla po tablicy obiektow:</h4>
+                <ul>
+                    <li v-for="(item, id) in arrayObjects" :key="id">{{id}}: przedmiot: {{item.subject}}, ocena:
+                        {{item.grade}}</li>
+                </ul>
+            </div>
+            <div>
+                <h3>czesc 2: iteracja po obiektach (v-for)</h3>
+                <h4>ul 1 - value key obiektu</h4>
+                <ul>
+                    <li v-for="(val, key, id) in object" :key="id">{{key}}: {{val}}</li>
+                </ul>
+                <h4>ul 2 - key value index obiektu</h4>
+                <ul>
+                    <li v-for="(val, key, id) in object" :key="id">{{id}} - {{key}}: {{val}}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '01: Dyrektywy VueJS',
+                    tekst: 'dyrektywa v-for, iteracja po elementach tablic i obiektow',
+                    array: ['Vue.js', 'Node.js', 'Express.js'],
+                    array2: ['JavaScript', 'TypeScript', 'Kotlin', 'Java'],
+                    arrayObjects: [
+                        { subject: 'INF.03', grade: 5 },
+                        { subject: 'INF.04', grade: 6 },
+                        { subject: 'Bazy danych', grade: 5 }
+                    ],
+                    object: {
+                        host: 'localhost',
+                        port: 3000,
+                        db: 'PostgreSQL'
+                    }
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

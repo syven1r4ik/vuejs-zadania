@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div>
+            <h3>Aktualny stan konta:</h3>
+            <p>Klient: {{clientName}}</p>
+            <p>Punkty lojalnosciowe: {{points}}</p>
+            <p>Aktualny rabat: {{discount}}%</p>
+        </div>
+        <hr>
+        <div>
+            <h3>Wyniki wywolania funkcji (widok):</h3>
+            <p>Wartosc zakupow po rabacie (dla 200 PLN): {{getActualPrice(200)}} PLN</p>
+            <p>Status: {{getStatus()}}</p>
+            <h4 v-html="getDiscount()"></h4>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '02: Funkcje (metody)',
+                    tekst: 'interaktywne zarzadzanie stanem (data) i wywolywanie metod z konsoli',
+                    clientName: "Anna Nowak",
+                    points: 120,
+                    discount: 5
+                }
+            },
+            methods: {
+                getActualPrice(price) {
+                    return price * (1 - this.discount / 100)
+                },
+                getStatus() {
+                    if (this.points < 200) {
+                        return `Konto Standard (brakuje ${200 - this.points} pkt do VIP)`
+                    } else {
+                        return `Konto VIP`
+                    }
+                },
+                getDiscount() {
+                    if (this.discount >= 20) {
+                        return '<span style="background: green">Mega rabat aktywny!</span>'
+                    } else {
+                        return '<span style="background: red">Mega rabat nieaktywny!</span>'
+                    }
+                },
+                addPoints(amount){
+                    this.points += amount
+                },
+                applyDiscount(newDiscount){
+                    this.discount = newDiscount
+                },
+                resetData(){
+                    this.clientName = "Anna Nowak"
+                    this.points = 120
+                    this.discount = 5
+                },
+                setClientName(newName){
+                    this.clientName = newName
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <h2>zadanie 1</h2>
+        <input type="text" v-model="message">
+        <h5>Komunikat z pola txt: {{ message }}</h5>
+        <select v-model="selected">
+            <option>aaa</option>
+            <option>bbb</option>
+            <option>ccc</option>
+        </select>
+        <h5>Wybrane z selecta: {{ selected }}</h5>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '06: Dyrektywy VueJS',
+                    tekst: 'dyrektywa v-model - umozliwia dwukierunkowe wiazanie: dane->interfejs, interfejs->dane',
+                    message: "zawartość pola txt",
+                    selected: ""
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

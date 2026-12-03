@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+		<style>
+			img {
+				width: 100px;
+				height: 80px;
+			}
+			.normal {
+				box-shadow: 1px 1px 1px 1px black;
+			}
+            .limited {
+				border: 5px blue solid;
+			}
+			.sale {
+				border: 5px green solid;
+			}
+			.lowPrice {
+				color: green;
+			}
+			.highPrice {
+				color: red;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<div>
+				<div
+					v-for="(product, id) in products"
+					:key="id"
+					:class="getClass(product)"
+				>
+					<p>{{product.name}} | {{product.category}}</p>
+                    <h1 :class="getPrice(product.price)">$ {{product.price}}</h1>
+				</div>
+			</div>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "06: funkcje i atrybuty - cd",
+						tekst: "v-bind -> jak polaczyc atrybut z wynikiem dzialania funkcji",
+						products: [
+							{
+								id: 1,
+								name: "Photoshop",
+								category: "grafika",
+								price: 500,
+								sale: false,
+								limited: true,
+							},
+							{
+								id: 2,
+								name: "Ableton",
+								category: "audio",
+								price: 99,
+								sale: true,
+								limited: true,
+							},
+							{
+								id: 3,
+								name: "Cyberpunk",
+								category: "gry",
+								price: 60,
+								sale: false,
+								limited: false,
+							},
+							{
+								id: 4,
+								name: "Cyberpunk red",
+								category: "gry",
+								price: 99,
+								sale: false,
+								limited: false,
+							},
+							{
+								id: 5,
+								name: "Wiedzmin",
+								category: "gry",
+								price: 250,
+								sale: false,
+								limited: true,
+							},
+							{
+								id: 6,
+								name: "Logic Pro",
+								category: "audio",
+								price: 199,
+								sale: true,
+								limited: true,
+							},
+							{
+								id: 7,
+								name: "Inny produkt",
+								category: "audio",
+								price: 199,
+								sale: true,
+								limited: true,
+							},
+							{
+								id: 8,
+								name: "Inny produkt 2",
+								category: "audio",
+								price: 299,
+								sale: false,
+								limited: false,
+							},
+							{
+								id: 9,
+								name: "Inny produkt 3",
+								category: "audio",
+								price: 399,
+								sale: true,
+								limited: true,
+							},
+						],
+					};
+				},
+				methods: {
+					getClass(product) {
+						return {
+							"normal": true,
+							"sale": product.sale === true,
+							"limited": product.limited === true,
+						};
+					},
+                    getPrice(price){
+                        return price < 100 ? 'lowPrice' : 'highPrice';
+                    }
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

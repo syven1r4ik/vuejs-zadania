@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Lekcje Vue.js</title>
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family:
+					"Segoe UI",
+					system-ui,
+					-apple-system,
+					sans-serif;
+				background-color: #121212;
+				color: #e5e7eb;
+				min-height: 100vh;
+				padding: 40px 20px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+
+			.container {
+				width: 100%;
+				max-width: 750px;
+			}
+
+			h1 {
+				font-size: 2.2rem;
+				font-weight: 800;
+				margin-bottom: 25px;
+				text-align: center;
+				color: #ffffff;
+				letter-spacing: -0.5px;
+			}
+
+			h1 span {
+				color: #42b883;
+			}
+
+			.controls {
+				display: flex;
+				gap: 12px;
+				margin-bottom: 25px;
+				background: #1e1e1e;
+				padding: 15px;
+				border-radius: 12px;
+				border: 1px solid #2e2e2e;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+			}
+
+			#s1,
+			#nazwa {
+				background-color: #2a2a2a;
+				color: #ffffff;
+				border: 1px solid #3f3f46;
+				border-radius: 8px;
+				padding: 12px 15px;
+				font-size: 1rem;
+				outline: none;
+				transition:
+					border-color 0.2s,
+					box-shadow 0.2s;
+			}
+
+			#s1 {
+				cursor: pointer;
+				min-width: 160px;
+			}
+
+			#nazwa {
+				flex: 1;
+			}
+
+			#s1:focus,
+			#nazwa:focus {
+				border-color: #42b883;
+				box-shadow: 0 0 0 3px rgba(66, 184, 131, 0.2);
+			}
+
+			#files {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+				gap: 12px;
+			}
+
+			#files br {
+				display: none;
+			}
+
+			#files a {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				background-color: #1e1e1e;
+				color: #e5e7eb;
+				text-decoration: none;
+				padding: 14px 16px;
+				border-radius: 10px;
+				border: 1px solid #2e2e2e;
+				font-weight: 500;
+				transition: all 0.2s ease;
+				word-break: break-all;
+			}
+
+			#files a::before {
+				content: "📄";
+				font-size: 1.1rem;
+			}
+
+			#files a:hover {
+				background-color: #262626;
+				border-color: #42b883;
+				color: #42b883;
+				transform: translateY(-2px);
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+			}
+
+			@media (max-width: 550px) {
+				.controls {
+					flex-direction: column;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="container">
+			<h1>Lekcje <span>Vue.js</span></h1>
+
+			<div class="controls">
+				<select id="s1"></select>
+				<input type="text" id="nazwa" placeholder="Szukaj pliku..." />
+			</div>
+
+			<div id="files"></div>
+		</div>
+
+		<script>
+			const sel = document.getElementById("s1");
+			const nazwa = document.getElementById("nazwa");
+			const filesContainer = document.getElementById("files");
+            let timeoutId;
+			async function fetchData(endpoint, dane) {
+				const response = await fetch(endpoint, {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(dane),
+				});
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				return await response.json();
+			}
+			function renderFiles(data) {
+				filesContainer.replaceChildren();
+				for (let i = 0; i < data.filenames.length; i++) {
+					let a = document.createElement("a");
+					a.textContent = data.filenames[i];
+					a.href = `${data.selectedFolder}/${data.filenames[i]}`;
+					filesContainer.append(a, document.createElement("br"));
+				}
+			}
+			async function render(dane) {
+				try {
+					const data = await fetchData("/test", dane);
+					if (data.selectedFolder) {
+						localStorage.setItem("lastFolder", data.selectedFolder);
+					}
+					renderFiles(data);
+				} catch (error) {
+					console.log(error);
+				}
+			}
+			window.addEventListener("load", async () => {
+				const savedFolder = localStorage.getItem("lastFolder");
+				const data = await fetchData("/test", { folder: savedFolder });
+				renderFiles(data);
+				for (let i = 0; i < data.foldernames.length; i++) {
+					let opt = document.createElement("option");
+					opt.textContent = data.foldernames[i];
+					opt.value = data.foldernames[i];
+					sel.append(opt);
+				}
+				if (data.selectedFolder) {
+					sel.value = data.selectedFolder;
+					localStorage.setItem("lastFolder", data.selectedFolder);
+				}
+			});
+			sel.onchange = () => {
+				render({ folder: sel.value, nazwa: nazwa.value });
+			};
+			nazwa.oninput = () => {
+				clearTimeout(timeoutId);
+				timeoutId = setTimeout(() => {
+					render({ folder: sel.value, nazwa: nazwa.value });
+				}, 300);
+			};
+		</script>
+	</body>
+</html>

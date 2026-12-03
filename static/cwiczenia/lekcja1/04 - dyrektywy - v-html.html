@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1 v-html="title"></h1>
+        <p v-html="tekst"></p>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '04: Dyrektywy VueJS',
+                    tekst: 'dyrektywa v-html - umozliwia interpretacje html\n<sup>oraz</sup> <i>aktualizacje po zmianie wartosci</i>'
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

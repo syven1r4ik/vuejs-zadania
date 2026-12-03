@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div>
+            <h3>Lista produktow ({{products.length}} szt.):</h3>
+            <ul>
+                <li v-for="(item, id) in products" :key="id">{{item.name}} (ID: {{item.id}}) | Cena: {{item.price}} zl | Kategoria: {{item.category}}</li>
+            </ul>
+        </div>
+        <hr>
+        <div>
+            <h3>Operacje na danych:</h3>
+            <h3>1. Produkty premium (Cena > 50 zl) - filter()</h3>
+            <ul>
+                <li v-for="(item, id) in getPremiumProducts(50)" :key="id">{{item.name}} - {{item.price}} zl</li>
+            </ul>
+            <p>Laczna liczba produktow premium: {{getPremiumProducts(50).length}}</p>
+            <h3>2. Lista nazw i zmodyfikowanych cen (obnizka 10%) - map()</h3>
+            <ul>
+                <li v-for="(item, id) in getMappedPrices(0.9)" :key="id">{{item.name}} | Nowa cena: {{item.price}} zl</li>
+            </ul>
+            <h3>3. Calkowita wartosc magazynu (Suma cen) - reduce()</h3>
+            <p>Calkowity koszt wszystkich produktow: {{getTotalValue()}} zl</p>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '03: Funkcje',
+                    tekst: 'map, filter, reduce - typowe operacje na danych',
+                    products: [
+                        { id: 1, name: "Książka 'VueJS'", price: 35.99, category: "Książki" },
+                        { id: 2, name: "Słuchawki Pro", price: 129.99, category: "Elektronika" },
+                        { id: 3, name: "Myszka bezprzewodowa", price: 49.50, category: "Elektronika" },
+                        { id: 4, name: "Zeszyt A4", price: 8.00, category: "Artykuły" },
+                        { id: 5, name: "Monitor 4K", price: 999.00, category: "Elektronika" }
+                    ]
+                }
+            },
+            methods: {
+                getPremiumProducts(minPrice){
+                    return this.products.filter(p=>p.price>minPrice)
+                },
+                getMappedPrices(multiplier){
+                    return this.products.map(p=>({name: p.name, price: (p.price*multiplier).toFixed(2)}))
+                },
+                getTotalValue(){
+                    return this.products.reduce((sum, p)=>sum+p.price, 0)
+                },
+                getCategoryValue(categoryName){
+                    let filtered = this.products.filter(p=>p.category==categoryName)
+                    return filtered.reduce((sum, p)=>sum+p.price,0)
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

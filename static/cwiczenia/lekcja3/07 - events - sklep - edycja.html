@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family:
+					"Segoe UI",
+					system-ui,
+					-apple-system,
+					sans-serif;
+				background-color: #ffffff;
+				color: #1e293b;
+				padding: 24px 32px;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin-bottom: 28px;
+				table-layout: fixed;
+			}
+
+			td h5 {
+				display: inline-block;
+				vertical-align: middle;
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: #334155;
+				width: 85px; 
+				text-align: left; 
+			}
+
+			#app {
+				max-width: 1100px;
+				margin: 0 auto;
+			}
+
+			#app > h1 {
+				font-size: 1.8rem;
+				font-weight: 700;
+				padding-bottom: 10px;
+				border-bottom: 2px solid #2bb673;
+				margin-bottom: 12px;
+			}
+
+			#app > p {
+				color: #2bb673;
+				font-size: 1rem;
+				font-weight: 500;
+				margin-bottom: 20px;
+			}
+
+			#app > h5:first-of-type {
+				display: inline-block;
+				font-size: 0.85rem;
+				font-weight: 500;
+				color: #475569;
+				margin-right: 10px;
+				margin-bottom: 16px;
+			}
+
+			#app > input[type="text"] {
+				padding: 6px 10px;
+				border: 1px solid #cbd5e1;
+				border-radius: 4px;
+				font-size: 0.85rem;
+				width: 210px;
+				outline: none;
+				margin-bottom: 16px;
+			}
+
+			#app > input[type="text"]:focus {
+				border-color: #2bb673;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin-bottom: 28px;
+			}
+
+			th {
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: #334155;
+				padding: 10px;
+				text-align: center;
+			}
+
+			td {
+				background-color: #e5e7eb;
+				border: 2px solid #ffffff;
+				padding: 12px 14px;
+				text-align: center;
+				font-size: 0.9rem;
+				color: #1e293b;
+			}
+
+			td input[type="text"] {
+				padding: 6px 10px;
+				border: 1px solid #cbd5e1;
+				border-radius: 4px;
+				font-size: 0.85rem;
+				width: 85%;
+				max-width: 240px;
+				outline: none;
+				background-color: #ffffff;
+			}
+
+			td input[type="text"]:focus {
+				border-color: #2bb673;
+			}
+
+			td input[type="checkbox"] {
+				vertical-align: middle;
+				margin-right: 6px;
+				width: 15px;
+				height: 15px;
+				cursor: pointer;
+				accent-color: #2563eb;
+			}
+
+			td h5 {
+				display: inline-block;
+				vertical-align: middle;
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: #334155;
+			}
+
+			button {
+				background-color: #2bb673;
+				color: #ffffff;
+				border: none;
+				border-radius: 4px;
+				padding: 6px 14px;
+				font-size: 0.8rem;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background-color 0.15s ease;
+			}
+
+			button:hover {
+				background-color: #22995f;
+			}
+
+			td button + button {
+				margin-left: 8px;
+			}
+
+			#app > h2 {
+				font-size: 1.05rem;
+				font-weight: 700;
+				margin-bottom: 12px;
+				color: #0f172a;
+			}
+
+			#app > div {
+				background-color: #e5e7eb;
+				padding: 20px;
+				border-radius: 4px;
+			}
+
+			#app > div h5 {
+				display: inline-block;
+				width: 55px;
+				font-size: 0.85rem;
+				font-weight: 500;
+				color: #475569;
+				margin-bottom: 10px;
+			}
+
+			#app > div input[type="text"] {
+				padding: 6px 10px;
+				border: 1px solid #cbd5e1;
+				border-radius: 4px;
+				font-size: 0.85rem;
+				width: 220px;
+				outline: none;
+				background-color: #ffffff;
+				margin-bottom: 10px;
+				display: inline-block;
+			}
+
+			#app > div input[type="text"]::after {
+				content: "";
+				display: block;
+			}
+
+			#app > div h5:nth-of-type(2) {
+				display: inline-block;
+			}
+
+			#app > div input[type="text"]:focus {
+				border-color: #2bb673;
+			}
+
+			#app > div button {
+				padding: 8px 16px;
+				font-size: 0.85rem;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<h5>Filtr po imieniu:</h5>
+			<input
+				type="text"
+				placeholder="Wpisz imie, aby wyszukac..."
+				v-model="search"
+			/>
+			<table v-if="users.length!=0">
+				<tr>
+					<th>Imie</th>
+					<th>Email</th>
+					<th>Status</th>
+					<th>Akcje</th>
+				</tr>
+				<tr v-for="user in filteredUsers" :key="user.id">
+					<template v-if="isEditing(user)">
+						<td>
+							<input type="text" v-model="editName" />
+						</td>
+						<td>
+							<input type="text" v-model="editEmail" />
+						</td>
+					</template>
+					<template v-else>
+						<td>{{user.name}}</td>
+						<td>{{user.email}}</td>
+					</template>
+					<td>
+						<input type="checkbox" v-model="user.isActive" />
+						<h5 v-html="isChecked(user)"></h5>
+					</td>
+					<td>
+						<button @click="saveUser(user)" v-if="isEditing(user)">
+							Zapisz
+						</button>
+						<button @click="startEdit(user)" v-else>Edytuj</button
+						><button @click="delUser(user)">Usun</button>
+					</td>
+				</tr>
+			</table>
+			<h5 v-else>Brak uzytkownikow</h5>
+			<h2>Dodaj nowego uzytkownika</h2>
+			<div>
+				<h5>Imie:</h5>
+				<input type="text" v-model="newName" /><br /><br />
+				<h5>Email:</h5>
+				<input type="text" v-model="newEmail" />
+				<br /><br />
+				<button @click="addUser">Dodaj uzytkownika</button>
+			</div>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "07. Events",
+						tekst: "sklep - edycja danych",
+						users: [
+							{
+								id: 1,
+								name: "Anna Nowak",
+								email: "anna.nowak@example.com",
+								isActive: true,
+							},
+							{
+								id: 2,
+								name: "Piotr Kowalski",
+								email: "piotr.kowalski@example.com",
+								isActive: false,
+							},
+							{
+								id: 3,
+								name: "Ewa Wiśniewska",
+								email: "ewa.wisniewska@example.com",
+								isActive: true,
+							},
+						],
+						search: "",
+						newName: "",
+						newEmail: "",
+						editName: "",
+						editEmail: "",
+						editId: 0,
+					};
+				},
+				methods: {
+					isChecked(user) {
+						if (user.isActive) {
+							return "Aktywny";
+						} else {
+							return '<span style="text-decoration: line-through">Nieaktywny</span>';
+						}
+					},
+					addUser() {
+						if (this.newName == "" || this.newEmail == "") {
+							return;
+						}
+						this.users.push({
+							id:
+								this.users.length > 0
+									? this.users[this.users.length - 1].id + 1
+									: 1,
+							name: this.newName,
+							email: this.newEmail,
+							isActive: true,
+						});
+						this.newName = "";
+						this.newEmail = "";
+					},
+					delUser(user) {
+						this.users = this.users.filter((u) => u.id !== user.id);
+					},
+					isEditing(user) {
+						return user.id == this.editId;
+					},
+					saveUser(user) {
+						user.name = this.editName;
+						user.email = this.editEmail;
+						this.editId = 0;
+					},
+					startEdit(user) {
+						this.editId = user.id;
+						this.editName = user.name;
+						this.editEmail = user.email;
+					},
+				},
+				computed: {
+					filteredUsers() {
+						if (this.search == "") {
+							return this.users;
+						} else {
+							return this.users.filter((u) =>
+								u.name
+									.toLowerCase()
+									.includes(this.search.toLowerCase()),
+							);
+						}
+					},
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

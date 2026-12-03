@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <table v-if="products.length>0">
+            <tr>
+                <th>lp</th>
+                <th>produkt</th>
+                <th>cena</th>
+                <th>koszyk</th>
+            </tr>
+            <tr v-for="(item,id) in products" :key="id">
+                <td>{{id+1}}</td>
+                <td>{{item.product}}</td>
+                <td>{{item.price}}</td>
+                <td><button @click="addToCart(id)">{{item.selected}}</button></td>
+            </tr>
+        </table>
+        <p v-else>brak produktów</p>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '05. Events',
+                    tekst: 'koszyk - dyrektywy v-for v-if v-else',
+                    products: [
+                        { product: "książka", price: 100, selected: "dodaj do koszyka" },
+                        { product: "płyta CD", price: 200, selected: "dodaj do koszyka" },
+                        { product: "mleko", price: 300, selected: "dodaj do koszyka" },
+                        { product: "buty", price: 400, selected: "dodaj do koszyka" },
+                    ],
+                };
+            },
+            methods: {
+                addToCart(x) {
+                    if (this.products[x].selected == 'dodaj do koszyka') {
+                        this.products[x].selected = 'w koszyku'
+                    } else {
+                        this.products[x].selected = 'dodaj do koszyka'
+                    }
+
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

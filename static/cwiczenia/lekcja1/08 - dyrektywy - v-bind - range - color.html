@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div :style="{ fontSize: fontSize + 'px', color: color, background: bg }">element</div>
+        <h2>Sterowanie stylami</h2>
+        <h5>Rozmiar czcionki: {{fontSize}} px</h5>
+        <input type="range" v-model="fontSize" min="20" max="100">
+        <h5>Kolor tla: {{bg}}</h5>
+        <input type="color" v-model="bg">
+        <h5>Kolor tekstu: {{color}}</h5>
+        <input type="color" v-model="color">
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '08: Dyrektywy VueJS',
+                    tekst: 'dyrektywa v-bind - range, color',
+                    fontSize: 16,
+                    color: '#000000',
+                    bg: '#ffffff'
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

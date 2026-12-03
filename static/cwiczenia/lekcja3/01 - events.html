@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div style="display: flex; justify-content: space-evenly;">
+            <div>
+                <h2>cw 01 - kliknij w diva</h2>
+                <div @click="onClick">CLICK ME!</div>
+                <h2>cw 02 - wartosc (value) z selecta</h2>
+                <select @change="onChange">
+                    <option>[wybierz]</option>
+                    <option>option 1</option>
+                    <option>option 2</option>
+                </select>
+                <h3>{{select}}</h3>
+                <h2>cw 03 - wartosc (value) z range</h2>
+                <input type="range" @input="onInput" min="0" max="100">
+                <h3>{{range}}</h3>
+            </div>
+            <div>
+                <h2>cw 04 - wartosc (value) z checkboxa</h2>
+                <input type="checkbox" @click="onCheckbox">
+                <h3>{{selected}}</h3>
+                <h2>cw 05 - klik buttona</h2>
+                <button @click="onButton1">button 1 - powieksza wartosc licznika</button>
+                <h3>{{count}}</h3>
+                <h2>cw 06 - klik buttona</h2>
+                <button @click="onButton2">button 2 - liczy 2 do potegi licznika</button>
+                <h3>{{exp}}</h3>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '01. Events - s1mple',
+                    tekst: 'events -> zapis zdarzenia v-on:click jest rownowazny @click',
+                    select: '[wybierz]',
+                    range: 50,
+                    selected: false,
+                    count: 0,
+                    exp: 0
+                };
+            },
+            methods: {
+                onClick() {
+                    console.log("CLICK")
+                },
+                onChange(e) {
+                    this.select = e.target.value
+                },
+                onInput(e) {
+                    this.range = e.target.value
+                },
+                onCheckbox(e){
+                    this.selected = e.target.checked
+                },
+                onButton1(){
+                    this.count++
+                },
+                onButton2(){
+                    this.exp = 2**this.count
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

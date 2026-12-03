@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div>
+            <button @click="showElement">{{text}}</button>
+            <h3 v-show="show">element</h3>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '02. Events',
+                    tekst: 'dyrektywa v-show - pokaz/ukryj element, o widocznosci decyduje zmienna \'show\'',
+                    show: true,
+                    text: 'ukryj',
+                    count: 0
+                };
+            },
+            methods: {
+                showElement(){
+                    if(this.count%2==0){
+                        this.show = false
+                        this.text = 'pokaz'
+                    } else{
+                        this.show = true
+                        this.text = 'ukryj'
+                    }
+                    this.count++
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

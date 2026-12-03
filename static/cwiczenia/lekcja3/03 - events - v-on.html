@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+    <style>
+        .active {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div>
+            <ul>
+                <li v-for="(item, id) in items" :key="id">
+                    <h5 :class="{'active':item.checked}">{{item.text}}</h5>
+                    <input type="checkbox" v-model="item.checked">
+                </li>
+            </ul>
+            <input type="text" placeholder="dodaj element" v-model="newElement">
+            <button @click="add" @keyup.enter="add">add item</button>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '03. Events',
+                    tekst: 'dyrektywy @click oraz @keyup.enter -> dodanie nowego elementu do tablicy',
+                    items: [
+                        { text: "element 1", checked: true },
+                        { text: "element 2", checked: false },
+                        { text: "element 3", checked: false },
+                    ],
+                    newElement: ""
+                };
+            },
+            methods: {
+                add() {
+                    this.items.push({ text: this.newElement, checked: false })
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

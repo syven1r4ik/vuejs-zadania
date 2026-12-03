@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+    <style>
+        .clickable{
+            background: rgb(19, 160, 0);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <select v-model="select">
+            <option>[select]</option>
+            <option v-for="(i,id) in zw" :key="id">{{i}}</option>
+        </select>
+        <div style="display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; max-width: 400px;">
+            <button v-for="(i,id) in flat" :key="id" style="width: 50px; height: 50px;" :disabled="getDisabled(i)" :class="getClass(i)" @click="onClick(i)">{{i}}</button>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '04. Events',
+                    tekst: 'select -> atrybut disabled',
+                    array: [
+                        [1, 2, 3, 3, 3],
+                        [4, 4, 4, 7, 1],
+                        [2, 3, 3, 2, 1],
+                        [5, 5, 6, 4, 3],
+                        [1, 5, 1, 2, 5]
+                    ],
+                    select: '[select]'
+                };
+            },
+            methods: {
+                getDisabled(x){
+                    if(this.select==x){
+                        return false
+                    } else{
+                        return true
+                    }
+                },
+                getClass(x){
+                    if(this.select==x){
+                        return 'clickable'
+                    } else{
+                        return
+                    }
+                },
+                onClick(x){
+                    alert(x)
+                }
+            },
+            computed: {
+                zw() {
+                    let existing = []
+                    let newarr = this.array.flat()
+                    return newarr.filter((i, id, arr) => arr.indexOf(i) == id).sort((a, b) => a - b)
+                },
+                flat() {
+                    return this.array.flat()
+                },
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

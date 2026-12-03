@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<div style="display: flex; justify-content: space-evenly;">
+				<div>
+					<h3>Wlasciwosci computed (z cache)</h3>
+					<ul>
+						<li>{{getPlayerSummary}}</li>
+						<li>{{getPlayerSummary}}</li>
+						<li>{{getPlayerSummary}}</li>
+					</ul>
+					<hr />
+					<p>Losowanie w computed</p>
+					<ul>
+						<li>{{getRandom}}</li>
+						<li>{{getRandom}}</li>
+						<li>{{getRandom}}</li>
+					</ul>
+                    <h2 v-if="getStatusPro">Gratulacje! Masz status PRO! (powyzej 1000 pkt)</h2>
+				</div>
+				<div>
+					<h3>Wlasciwosci computed (na zywo)</h3>
+					<ul>
+						<li>{{getPlayerSummaryMethod()}}</li>
+						<li>{{getPlayerSummaryMethod()}}</li>
+						<li>{{getPlayerSummaryMethod()}}</li>
+					</ul>
+					<hr />
+					<p>Losowanie w method</p>
+					<ul>
+						<li>{{getRandomMethod()}}</li>
+						<li>{{getRandomMethod()}}</li>
+						<li>{{getRandomMethod()}}</li>
+					</ul>
+				</div>
+			</div>
+
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						playerName: "CyberMage",
+						score: 1250,
+						level: "Ekspert",
+						title: "04: Computed Properties vs Methods",
+						tekst: "Porownanie mechanizmu buforowania (cache) w computed z wywolaniami w methods",
+					};
+				},
+				computed: {
+					getPlayerSummary() {
+						const summary = this.playerName + "-" + this.score;
+						console.log("COMPUTED wykonane!");
+						return summary;
+					},
+					getRandom() {
+						console.log("Losowanie COMPUTED");
+						return Math.floor(Math.random() * 101);
+					},
+                    getStatusPro(){
+                        return (this.score>1000)
+                    }
+				},
+				methods: {
+					getPlayerSummaryMethod() {
+						const summary = this.playerName + "-" + this.score;
+						console.log("METHOD wykonana!");
+						return summary;
+					},
+					getRandomMethod() {
+						console.log("Losowanie METHOD");
+						return Math.floor(Math.random() * 101);
+					},
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

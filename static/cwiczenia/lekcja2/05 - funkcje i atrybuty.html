@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+        <style>
+            img{
+                width: 100px;
+                height: 80px;
+            }
+            .light{
+                background: lightgreen;
+            }
+            .dark{
+                background: darkgreen;
+            }
+        </style>
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<div v-for="(car, id) in cars" :key="id" :class="getClass(car.year)">
+				<a :href="car.url">{{getCarInfo(car.id)}}
+					<img :src="getCarImage(car.id)" />
+				</a>
+			</div>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "05: funkcje i atrybuty",
+						tekst: "v-bind -> jak polaczyc atrybut z wynikiem dzialania funkcji i tablica",
+						cars: [
+							{
+								id: 1,
+								type: "Mercedes",
+								model: "Benz",
+								year: 1963,
+								url: "https://www.mercedes-benz.com",
+							},
+							{
+								id: 2,
+								type: "Mercedes",
+								model: "Maybach",
+								year: 2015,
+								url: "https://www.mercedes-benz.com",
+							},
+							{
+								id: 3,
+								type: "BMW",
+								model: "X5",
+								year: 2020,
+								url: "https://www.bmw.pl",
+							},
+							{
+								id: 4,
+								type: "Audi",
+								model: "A6",
+								year: 1995,
+								url: "https://www.audi.pl",
+							},
+							{
+								id: 5,
+								type: "Porsche",
+								model: "911",
+								year: 1984,
+								url: "https://www.porsche.com",
+							},
+						],
+					};
+				},
+				methods: {
+					getCarInfo(id) {
+						let car = this.cars.find((car) => car.id == id);
+						return `${car.type}-${car.model}-${car.year}`;
+					},
+					getCarImage(id) {
+						let car = this.cars.find((car) => car.id == id);
+						return `/gfx/cars/${car.model}.png`;
+					},
+                    getClass(year){
+                        if(year>2000){
+                            return 'light'
+                        } else{
+                            return 'dark'
+                        }
+                    }
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+		<style>
+			.blue {
+				background: blue;
+				color: white;
+			}
+			.red {
+				background: red;
+				color: yellow;
+			}
+			.box {
+				width: 200px;
+				height: 200px;
+				font-size: 96px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<div style="display: flex">
+				<div
+					class="box"
+					v-for="(a, i) in filteredArray"
+					:key="i"
+					:class="a.class"
+				>
+					{{a.id}}
+				</div>
+			</div>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "08: zadanie 2",
+						tekst: "klasy css i v-for -> app.start(), app.stop() z konsoli",
+						count: 0,
+						array: [
+							{ id: 1, class: "red" },
+							{ id: 2, class: "blue" },
+							{ id: 3, class: "red" },
+							{ id: 4, class: "blue" },
+							{ id: 5, class: "red" },
+						],
+                        interval: null,
+					};
+				},
+				methods: {
+					start() {
+						if (this.interval) {
+							return;
+						}
+						this.interval = setInterval(() => {
+							this.count++;
+						}, 2000);
+					},
+					stop() {
+						if (this.interval) {
+							clearInterval(interval);
+						}
+					},
+				},
+				computed: {
+					filteredArray() {
+						return this.count % 2 == 0
+							? this.array.filter((a) => a.id % 2 == 0)
+							: this.array.filter((a) => a.id % 2 == 1);
+					},
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

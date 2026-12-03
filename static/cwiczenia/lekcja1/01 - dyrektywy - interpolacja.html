@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p>{{ text }}</p>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: "01: Dyrektywy VueJS",
+                    text: "Interpolacja danych z obiektu data - w podwojnych nawiasach {{ }} oraz aktualizacja wartosci po ich zmianie"
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

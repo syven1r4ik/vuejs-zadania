@@ -1,0 +1,1 @@
+zadania z vuejs przed sprawdzianem

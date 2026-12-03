@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family:
+					"Segoe UI",
+					system-ui,
+					-apple-system,
+					sans-serif;
+				background-color: #f8fafc;
+				color: #1e293b;
+				padding: 32px 20px;
+			}
+
+			#app {
+				max-width: 820px;
+				margin: 0 auto;
+			}
+
+			#app > h1 {
+				font-size: 1.75rem;
+				font-weight: 700;
+				color: #1e293b;
+				padding-bottom: 12px;
+				border-bottom: 2px solid #2bb673;
+				margin-bottom: 12px;
+			}
+
+			#app > p {
+				color: #2bb673;
+				font-weight: 500;
+				font-size: 0.95rem;
+				margin-bottom: 24px;
+			}
+
+			#app > div {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 16px;
+			}
+
+			#app > div > div {
+				background-color: #ffffff;
+				border: 1.5px dashed #cbd5e1;
+				border-radius: 8px;
+				padding: 18px 20px;
+			}
+
+			#app > div > div:nth-child(1) {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			#app > div > div:nth-child(1) h2 {
+				font-size: 0.9rem;
+				font-weight: 500;
+				color: #475569;
+			}
+
+			#app > div > div:nth-child(1) select {
+				background-color: #2bb673;
+				color: #ffffff;
+				border: none;
+				border-radius: 6px;
+				padding: 8px 12px;
+				font-size: 0.9rem;
+				font-weight: 600;
+				cursor: pointer;
+				outline: none;
+				width: fit-content;
+				min-width: 210px;
+			}
+
+			#app > div > div:nth-child(1) select option {
+				background-color: #ffffff;
+				color: #1e293b;
+			}
+
+			#app > div > div:nth-child(1) h3 {
+				font-size: 0.9rem;
+				font-weight: 600;
+				color: #334155;
+			}
+
+			#app > div > div:nth-child(2) h2 {
+				font-size: 1rem;
+				font-weight: 700;
+				text-align: center;
+				margin-bottom: 10px;
+				color: #0f172a;
+			}
+
+			#app > div > div:nth-child(2) h3 {
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: #475569;
+				margin-bottom: 6px;
+			}
+
+			#app > div > div:nth-child(2) p {
+				font-size: 1rem;
+				font-weight: 700;
+				color: #334155;
+			}
+
+			#app > div > div:nth-child(2) ul {
+				padding-left: 18px;
+				font-size: 0.85rem;
+				color: #334155;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+
+			#app > div > div:nth-child(3) {
+				grid-column: 1 / -1;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 8px;
+				padding: 24px 16px;
+			}
+
+			#app > div > div:nth-child(3) > div {
+				gap: 8px;
+				justify-content: center;
+			}
+
+			button {
+				width: 44px;
+				height: 30px;
+				border: none;
+				border-radius: 5px;
+				background-color: #9ca3af;
+				color: #ffffff;
+				font-size: 0.75rem;
+				font-weight: 600;
+				cursor: not-allowed;
+				transition:
+					background-color 0.15s ease,
+					transform 0.1s ease;
+			}
+
+			button.active {
+				background-color: #2bb673;
+				cursor: pointer;
+			}
+
+			button.selected {
+				background-color: #c9d000;
+				cursor: pointer;
+			}
+
+			button.active:hover {
+				background-color: #22995f;
+				transform: translateY(-1px);
+			}
+
+			button.selected:hover {
+				background-color: #a2a800;
+				transform: translateY(-1px);
+			}
+
+			button:disabled {
+				opacity: 0.85;
+			}
+
+			@media (max-width: 640px) {
+				#app > div {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			#app > div > div:nth-child(1),
+			#app > div > div:nth-child(2) {
+				height: 160px;
+			}
+
+			#app > div > div:nth-child(2) {
+				display: flex;
+				flex-direction: column;
+			}
+
+			#app > div > div:nth-child(2) ul {
+				overflow-y: auto;
+				flex: 1;
+				padding-right: 6px;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<div>
+				<div>
+					<h2>Wybierz strefe biletowa:</h2>
+					<select v-model="selectedZone">
+						<option value="brak" disabled selected hidden>
+							[wybierz strefe]
+						</option>
+						<option
+							v-for="(zone, id) in zones"
+							:key="id"
+							:value="zone"
+						>
+							Strefa: {{zone}} ({{prices[zone]}} PLN)
+						</option>
+					</select>
+					<h3>Wybrana strefa: {{selectedZone}}</h3>
+				</div>
+				<div>
+					<h2>Laczna kwota do zaplaty: {{total}} PLN</h2>
+					<h3>Wybrane miejsca:</h3>
+					<ul v-if="selectedSeats.length > 0">
+						<li v-for="(seat,id) in selectedSeats" :key="id">
+							Miejsce: {{seat.id}} | Strefa: {{seat.zone}}
+							({{prices[seat.zone]}} PLN)
+						</li>
+					</ul>
+					<p v-else>brak</p>
+				</div>
+				<div>
+					<div
+						v-for="(row, id) in seats"
+						:key="id"
+						style="display: flex"
+					>
+						<button
+							v-for="(seat, id) in row"
+							:key="id"
+							:class="makeClass(seat)"
+							:disabled="makeDisabled(seat)"
+							:title="makeTitle(seat)"
+							@click="triggerSeat(seat)"
+						>
+							{{seat.id}}
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "06. Events - sala koncertowa",
+						tekst: "select -> atrybuty disabled + title",
+						selectedZone: "brak",
+						selectedSeats: [],
+						prices: {
+							VIP: 250,
+							Standard: 150,
+							Balkon: 80,
+						},
+						seats: [
+							[
+								{ id: "A1", zone: "Standard" },
+								{ id: "A2", zone: "Standard" },
+								{ id: "A3", zone: "VIP" },
+								{ id: "A4", zone: "VIP" },
+								{ id: "A5", zone: "VIP" },
+								{ id: "A6", zone: "VIP" },
+								{ id: "A7", zone: "VIP" },
+								{ id: "A8", zone: "VIP" },
+								{ id: "A9", zone: "Standard" },
+								{ id: "A10", zone: "Standard" },
+							],
+							[
+								{ id: "B1", zone: "Standard" },
+								{ id: "B2", zone: "Standard" },
+								{ id: "B3", zone: "VIP" },
+								{ id: "B4", zone: "VIP" },
+								{ id: "B5", zone: "VIP" },
+								{ id: "B6", zone: "VIP" },
+								{ id: "B7", zone: "VIP" },
+								{ id: "B8", zone: "VIP" },
+								{ id: "B9", zone: "Standard" },
+								{ id: "B10", zone: "Standard" },
+							],
+							[
+								{ id: "C1", zone: "Standard" },
+								{ id: "C2", zone: "Standard" },
+								{ id: "C3", zone: "Standard" },
+								{ id: "C4", zone: "Standard" },
+								{ id: "C5", zone: "Standard" },
+								{ id: "C6", zone: "Standard" },
+								{ id: "C7", zone: "Standard" },
+								{ id: "C8", zone: "Standard" },
+								{ id: "C9", zone: "Standard" },
+								{ id: "C10", zone: "Standard" },
+							],
+							[
+								{ id: "D1", zone: "Standard" },
+								{ id: "D2", zone: "Standard" },
+								{ id: "D3", zone: "Standard" },
+								{ id: "D4", zone: "Standard" },
+								{ id: "D5", zone: "Standard" },
+								{ id: "D6", zone: "Standard" },
+								{ id: "D7", zone: "Standard" },
+								{ id: "D8", zone: "Standard" },
+								{ id: "D9", zone: "Standard" },
+								{ id: "D10", zone: "Standard" },
+							],
+							[
+								{ id: "E1", zone: "Standard" },
+								{ id: "E2", zone: "Standard" },
+								{ id: "E3", zone: "Standard" },
+								{ id: "E4", zone: "Standard" },
+								{ id: "E5", zone: "Standard" },
+								{ id: "E6", zone: "Standard" },
+								{ id: "E7", zone: "Standard" },
+								{ id: "E8", zone: "Standard" },
+								{ id: "E9", zone: "Standard" },
+								{ id: "E10", zone: "Standard" },
+							],
+							[
+								{ id: "F1", zone: "Standard" },
+								{ id: "F2", zone: "Standard" },
+								{ id: "F3", zone: "Standard" },
+								{ id: "F4", zone: "Standard" },
+								{ id: "F5", zone: "Standard" },
+								{ id: "F6", zone: "Standard" },
+								{ id: "F7", zone: "Standard" },
+								{ id: "F8", zone: "Standard" },
+								{ id: "F9", zone: "Standard" },
+								{ id: "F10", zone: "Standard" },
+							],
+							[
+								{ id: "G1", zone: "Balkon" },
+								{ id: "G2", zone: "Balkon" },
+								{ id: "G3", zone: "Balkon" },
+								{ id: "G4", zone: "Balkon" },
+								{ id: "G5", zone: "Balkon" },
+								{ id: "G6", zone: "Balkon" },
+								{ id: "G7", zone: "Balkon" },
+								{ id: "G8", zone: "Balkon" },
+								{ id: "G9", zone: "Balkon" },
+								{ id: "G10", zone: "Balkon" },
+							],
+							[
+								{ id: "H1", zone: "Balkon" },
+								{ id: "H2", zone: "Balkon" },
+								{ id: "H3", zone: "Balkon" },
+								{ id: "H4", zone: "Balkon" },
+								{ id: "H5", zone: "Balkon" },
+								{ id: "H6", zone: "Balkon" },
+								{ id: "H7", zone: "Balkon" },
+								{ id: "H8", zone: "Balkon" },
+								{ id: "H9", zone: "Balkon" },
+								{ id: "H10", zone: "Balkon" },
+							],
+							[
+								{ id: "I1", zone: "Balkon" },
+								{ id: "I2", zone: "Balkon" },
+								{ id: "I3", zone: "Balkon" },
+								{ id: "I4", zone: "Balkon" },
+								{ id: "I5", zone: "Balkon" },
+								{ id: "I6", zone: "Balkon" },
+								{ id: "I7", zone: "Balkon" },
+								{ id: "I8", zone: "Balkon" },
+								{ id: "I9", zone: "Balkon" },
+								{ id: "I10", zone: "Balkon" },
+							],
+							[
+								{ id: "J1", zone: "Balkon" },
+								{ id: "J2", zone: "Balkon" },
+								{ id: "J3", zone: "Balkon" },
+								{ id: "J4", zone: "Balkon" },
+								{ id: "J5", zone: "Balkon" },
+								{ id: "J6", zone: "Balkon" },
+								{ id: "J7", zone: "Balkon" },
+								{ id: "J8", zone: "Balkon" },
+								{ id: "J9", zone: "Balkon" },
+								{ id: "J10", zone: "Balkon" },
+							],
+						],
+					};
+				},
+				computed: {
+					zones() {
+						return this.seats
+							.flat()
+							.map((seat) => seat.zone)
+							.filter((zone, id, arr) => arr.indexOf(zone) === id)
+							.sort((a, b) => a.localeCompare(b));
+					},
+					total() {
+						return this.selectedSeats.reduce(
+							(acc, seat) => acc + this.prices[seat.zone],
+							0,
+						);
+					},
+				},
+				methods: {
+					makeDisabled(seat) {
+						if (
+							seat.zone == this.selectedZone ||
+							this.isSelected(seat)
+						) {
+							return false;
+						} else {
+							return true;
+						}
+					},
+					makeClass(seat) {
+						if (this.isSelected(seat)) {
+							return "selected";
+						} else if (seat.zone == this.selectedZone) {
+							return "active";
+						} else {
+							return;
+						}
+					},
+					makeTitle(seat) {
+						if (this.isSelected(seat)) {
+							return "Zarezerwowales to miejsce (kliknij aby anulowac)";
+						} else if (seat.zone == this.selectedZone) {
+							return `Mozesz zarezerwowac miejsce ${seat.id}. Cena: ${this.prices[seat.zone]}`;
+						} else {
+							return "Nie mozesz zarezerwowac tego miejsca";
+						}
+					},
+					addSeat(seat) {
+						this.selectedSeats.push(seat);
+					},
+					deleteSeat(seat) {
+						this.selectedSeats = this.selectedSeats.filter(
+							(s) => s.id != seat.id,
+						);
+					},
+					triggerSeat(seat) {
+						if (this.isSelected(seat)) {
+							this.deleteSeat(seat);
+						} else {
+							this.addSeat(seat);
+						}
+					},
+					isSelected(seat) {
+						return this.selectedSeats.some((s) => s.id == seat.id);
+					},
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

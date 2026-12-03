@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+		<style>
+			.blue {
+				background: blue;
+				color: white;
+			}
+			.red {
+				background: red;
+				color: yellow;
+			}
+			.box {
+				width: 200px;
+				height: 200px;
+				font-size: 96px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<div class="box" :class="getClass">{{count}}</div>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "07: zadanie 1",
+						tekst: "klasy css, v-bind -> app.start(), app.stop() z konsoli",
+						count: 0,
+						interval: null,
+					};
+				},
+				methods: {
+					start() {
+						if (this.interval) {
+							return;
+						}
+						this.interval = setInterval(() => {
+							this.count++;
+						}, 2000);
+					},
+					stop() {
+						if (this.interval) {
+							clearInterval(interval);
+						}
+					},
+				},
+				computed: {
+					getClass() {
+						return this.count % 2 == 0 ? "blue" : "red";
+					},
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>
