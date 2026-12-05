@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <form action="/aaa" method="POST" @reset="reset" @submit="submit">
+            <h2>a) blokada zdarzen formularza (submit / reset)</h2>
+            <input type="text">
+            <button type="reset">reset</button>
+            <button type="submit">submit</button>
+            <input type="checkbox" v-model="block">blokada zdarzen formularza
+            <h3>{{blockInfo}}</h3>
+        </form>
+        <div>
+            <h2>b) modyfikator @click.prevent na linku</h2>
+            <a href="https://vuejs.org" @click="handleLinkClick">Przejdź do Vue.js</a>
+            <input type="checkbox" v-model="blockLink">blokada dzialania linku
+            <h3>{{blockLinkInfo}}</h3>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '01. Forms',
+                    tekst: 'modyfikacja domyslnych zdarzen, e.preventDefault()',
+                    block: true,
+                    blockInfo: '',
+                    blockLink: true,
+                    blockLinkInfo: '',
+                };
+            },
+            methods: {
+                reset(e) {
+                    if (this.block) {
+                        e.preventDefault();
+                        this.blockInfo = "formularz się nie resetuje"
+                    } else {
+                        this.blockInfo = ""
+                    }
+                },
+                submit(e) {
+                    if (this.block) {
+                        e.preventDefault();
+                        this.blockInfo = "formularz się nie wysyła"
+                    } else {
+                        this.blockInfo = ""
+                    }
+                },
+                handleLinkClick(e) {
+                    if (this.blockLink) {
+                        e.preventDefault();
+                        this.blockLinkInfo = "dzialanie linka zostalo zablokowane"
+                    } else {
+                        this.blockLinkInfo = ""
+                    }
+                }
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

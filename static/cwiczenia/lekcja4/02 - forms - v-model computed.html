@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div style="width: 90%; height: 10px; background: grey; margin: 0; padding: 0;">
+            <div style="height: 10px; background: #42B883; margin: 0; padding: 0;" :style="{width: percentProg + '%' }"></div>
+        </div>
+        <form @submit.prevent="clickInfo">
+            <div>
+                <h2>Uzupelnij dane</h2>
+                <input v-model.trim="name"><br>
+                <h5>Znaki: {{name.length}} (wymagane min. 3)</h5>
+                <input v-model.number="age" type="number"><br>
+                <h5>{{ageCheck}}</h5>
+                <input type="text" v-model="spec"><br><br>
+                <input type="number" v-model.number="stawka"><br><br>
+                <button type="submit" :disabled="!isReady">Generuj profil</button>
+            </div>
+            <div>
+                <h2>Podglad</h2>
+                <h3>Pseudonim: {{name}}</h3>
+                <h3>Wiek: {{age}}</h3>
+                <h3>Specjalizacja: {{spec}}</h3>
+                <h3>Stawka: {{stawka}}</h3>
+            </div>
+        </form>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '02. Forms & Computed',
+                    tekst: 'v-model - computed - generator profilu',
+                    name: '',
+                    age: null,
+                    spec: '',
+                    stawka: null,
+                };
+            },
+            methods: {
+                clickInfo(){
+                    window.alert(`Profil ${this.name} zostal utworzony`)
+                }
+            },
+            computed: {
+                ageCheck() {
+                    return this.age >= 18 ? '' : 'Musisz miec co najmniej 18 lat'
+                },
+                isReady() {
+                    return this.name.length >= 3 && this.age >= 18 && this.spec && this.stawka
+                },
+                checkProg(){
+                    return (this.name.length >= 3) + (this.age >= 18) + (this.spec!=='') + (this.stawka>0)
+                },
+                percentProg(){
+                    return this.checkProg/4*100
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

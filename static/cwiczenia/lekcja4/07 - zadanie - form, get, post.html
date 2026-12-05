@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family:
+					"Segoe UI",
+					system-ui,
+					-apple-system,
+					sans-serif;
+				background-color: #ffffff;
+				color: #1e293b;
+				padding: 24px 32px;
+			}
+
+			#app {
+				max-width: 1100px;
+				margin: 0 auto;
+			}
+
+			#app > h1 {
+				font-size: 1.75rem;
+				font-weight: 700;
+				padding-bottom: 10px;
+				border-bottom: 2px solid #2bb673;
+				margin-bottom: 12px;
+			}
+
+			#app > p {
+				color: #2bb673;
+				font-size: 0.95rem;
+				font-weight: 500;
+				margin-bottom: 20px;
+			}
+
+			/* Основная сетка: слева секции + трансфер, справа темная панель SYSTEM */
+			form {
+				display: grid;
+				grid-template-columns: 1fr 310px;
+				gap: 16px;
+				background-color: #e5e7eb;
+				padding: 18px;
+				align-items: start;
+			}
+
+			/* Все левые карточки (секции и трансфер) */
+			form > div:not(:last-child) {
+				grid-column: 1;
+				background-color: #ffffff;
+				border: 1.5px dashed #64748b;
+				padding: 18px 20px;
+			}
+
+			form > div:not(:last-child) > h2 {
+				font-size: 0.95rem;
+				font-weight: 700;
+				color: #0f172a;
+				margin-bottom: 14px;
+			}
+
+			/* Подсекции внутри секций */
+			form > div:not(:last-child) > div {
+				border: 1px dashed #94a3b8;
+				padding: 14px 16px;
+				margin-bottom: 12px;
+			}
+
+			form > div:not(:last-child) > div:last-child {
+				margin-bottom: 0;
+			}
+
+			form > div:not(:last-child) > div > h3 {
+				font-size: 0.8rem;
+				font-weight: 700;
+				color: #2bb673;
+				margin-bottom: 10px;
+			}
+
+			/* Строки с товарами (чекбокс + название слева, цена справа) */
+			form > div:not(:last-child) > div > div {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				padding: 6px 0;
+			}
+
+			form > div:not(:last-child) > div > div h4 {
+				font-size: 0.9rem;
+				font-weight: 400;
+				color: #475569;
+			}
+
+			form > div:not(:last-child) > div > div p {
+				margin-left: auto;
+				font-size: 0.78rem;
+				font-weight: 600;
+				color: #2bb673;
+			}
+
+			/* Блок TRANSFER DANYCH (предпоследний div в форме) */
+			form > div:nth-last-child(2) select {
+				width: 100%;
+				background-color: #2bb673;
+				color: #ffffff;
+				border: none;
+				border-radius: 4px;
+				padding: 6px;
+				font-size: 0.8rem;
+				outline: none;
+				margin-bottom: 12px;
+				cursor: pointer;
+			}
+
+			form > div:nth-last-child(2) select option {
+				padding: 4px 6px;
+				background-color: #2bb673;
+				color: #ffffff;
+			}
+
+			form > div:nth-last-child(2) select option:checked {
+				background-color: #d1fae5;
+				color: #064e3b;
+				font-weight: 600;
+			}
+
+			form > div:nth-last-child(2) > h3 {
+				font-size: 0.8rem;
+				font-weight: 700;
+				color: #2bb673;
+			}
+
+			/* Правая темная панель SYSTEM (последний div в форме) */
+			form > div:last-child {
+				grid-column: 2;
+				grid-row: 1 / span 10;
+				background-color: #163828;
+				color: #ffffff;
+				padding: 18px;
+			}
+
+			form > div:last-child > h2 {
+				font-size: 1rem;
+				font-weight: 700;
+				letter-spacing: 0.5px;
+				margin-bottom: 14px;
+			}
+
+			form > div:last-child h3 {
+				font-size: 0.78rem;
+				font-weight: 600;
+				color: #4ade80;
+				background-color: #0b1a12;
+				border: 1px dashed #2bb673;
+				border-bottom: none;
+				padding: 10px 12px 4px;
+			}
+
+			form > div:last-child ul {
+				list-style: none;
+				background-color: #0b1a12;
+				border: 1px dashed #2bb673;
+				border-top: none;
+				padding: 4px 12px 12px;
+				min-height: 44px;
+				margin-bottom: 14px;
+				font-size: 0.78rem;
+				color: #86efac;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+
+			form > div:last-child input[type="checkbox"] {
+				float: left;
+				margin-right: 8px;
+				margin-top: 2px;
+			}
+
+			form > div:last-child p {
+				font-size: 0.75rem;
+				color: #e2e8f0;
+				line-height: 1.35;
+				margin-bottom: 14px;
+			}
+
+			form > div:last-child button[type="submit"] {
+				width: 100%;
+				padding: 10px;
+				background-color: #2bb673;
+				color: #ffffff;
+				border: none;
+				font-size: 0.8rem;
+				font-weight: 700;
+				letter-spacing: 0.5px;
+				cursor: pointer;
+				transition: background-color 0.15s ease;
+			}
+
+			form > div:last-child button[type="submit"]:hover:not(:disabled) {
+				background-color: #22995f;
+			}
+
+			form > div:last-child button[type="submit"]:disabled {
+				background-color: #9ca3af;
+				color: #e5e7eb;
+				cursor: not-allowed;
+			}
+
+			input[type="checkbox"] {
+				width: 15px;
+				height: 15px;
+				cursor: pointer;
+				accent-color: #2bb673;
+			}
+
+			@media (max-width: 820px) {
+				form {
+					grid-template-columns: 1fr;
+				}
+				form > div:last-child {
+					grid-column: 1;
+					grid-row: auto;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<form @submit.prevent="send">
+				<div
+					v-for="(section, sectionId) in dane.sections"
+					:key="sectionId"
+				>
+					<h2>[ {{section.sectionTitle}} ]</h2>
+					<div
+						v-for="(subsection, subsectionId) in section.subsections"
+						:key="subsectionId"
+					>
+						<h3>>> {{subsection.subTitle}}</h3>
+						<div
+							v-for="(item, itemId) in subsection.items"
+							:key="itemId"
+						>
+							<input
+								type="checkbox"
+								true-value="tak"
+								false-value="nie"
+								v-model="item.checked"
+							/>
+							<h4>[{{item.id}}] {{item.name}}</h4>
+							<p>{{item.price}} {{item.currency}}</p>
+						</div>
+					</div>
+				</div>
+				<div>
+					<h2>[ TRANSFER DANYCH ]</h2>
+					<select
+						:size="dane.transferOptions?.length || 0"
+						v-model="transfer"
+					>
+						<option
+							v-for="(option, optionId) in dane.transferOptions"
+						>
+							{{option.option}}
+						</option>
+					</select>
+					<h3>Wybrano: {{transfer}}</h3>
+				</div>
+				<div>
+					<h2>[ SYSTEM ]</h2>
+					<div>
+						<h3>Aktywne:</h3>
+						<ul>
+							<li
+								v-for="(selitem, selitemId) in selected"
+								:key="selitemId"
+							>
+								{{selitem.name}}
+							</li>
+						</ul>
+						<input type="checkbox" v-model="autoryzacja" />
+						<p>Autoryzuje parametry techniczne...</p>
+						<button type="submit" :disabled="!canSend">
+							WYSLIJ SPECYFIKACJE
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "07. Zadanie - system",
+						tekst: "get complex data - post to server",
+						dane: [],
+						transfer: "",
+						autoryzacja: false,
+					};
+				},
+				methods: {
+					async send() {
+						const options = {
+							method: "POST",
+							headers: {
+								"Content-Type": "application/json",
+							},
+							body: JSON.stringify({
+								delivery: this.transfer,
+								selectedItems: this.selected,
+							}),
+						};
+						const response = await fetch("/placeOrder", options);
+						const dane = await response.json();
+						alert(JSON.stringify(dane, null, 5));
+					},
+				},
+				computed: {
+					selected() {
+						return (
+							this.dane.sections
+								?.map((section) => section.subsections)
+								.map((subsection) =>
+									subsection.map((s) => s.items),
+								)
+								.flat()
+								.flat()
+								.filter((item) => item.checked == "tak") || []
+						);
+					},
+					canSend() {
+						return (
+							this.selected.length !== 0 &&
+							this.transfer &&
+							this.autoryzacja
+						);
+					},
+				},
+				async created() {
+					try {
+						const response = await fetch("/energy");
+						this.dane = await response.json();
+					} catch (error) {
+						console.log(error);
+					}
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

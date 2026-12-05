@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<link rel="stylesheet" href="/css/style01.css" />
+	</head>
+
+	<body>
+		<div id="app">
+			<h1>{{title}}</h1>
+			<p>{{tekst}}</p>
+			<form @submit.prevent="send" style="background: rgb(172, 172, 172)">
+				<h2>transform text</h2>
+				<input type="text" v-model="dane" />
+				<div style="display: flex;">
+					<div
+						v-for="(slowo, id) in daneSplit"
+						:key="id"
+						style="background: grey; display: flex; height: 60px; align-items: center; margin: 5px;"
+					>
+						<div
+							v-for="(litera, i) in slowo"
+							:key="i"
+							style="background: white; height: 40px; text-align: center; width: 40px; margin: 5px;"
+						>
+							{{litera}}
+						</div>
+					</div>
+				</div>
+				<button type="submit">Wyslij</button>
+			</form>
+		</div>
+		<script>
+			const app = Vue.createApp({
+				data() {
+					return {
+						title: "04. Forms",
+						tekst: "v-model -> text transform",
+						dane: "",
+					};
+				},
+				methods: {
+					send() {
+						alert(this.dane);
+					},
+				},
+				computed: {
+					daneSplit() {
+						return this.dane.split(" ").map((w) => w.split(""));
+					},
+				},
+			}).mount("#app");
+		</script>
+	</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="/css/style01.css" />
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <p>{{tekst}}</p>
+        <div style="width: 90%; height: 10px; background: grey; margin: 0; padding: 0;">
+            <div style="height: 10px; background: #42B883; margin: 0; padding: 0;" :style="{width: prog + '%' }"></div>
+        </div>
+        <div>
+            <div>
+                <h2>Krok 1: Wybierz sprzet</h2>
+                <input type="checkbox" v-model="mysz">Myszka bezprzewodowa
+                <input type="checkbox" v-model="laptop">Laptop
+                <input type="checkbox" v-model="pc">PC
+                <h3>Liczba zestawow: {{zestawy}} szt.</h3>
+                <input type="range" min="1" max="10" v-model="zestawy">
+            </div>
+            <div v-if="firstStep">
+                <h2>Krok 2: Forma odbioru</h2>
+                <input type="radio" v-model="dostawa" value="Kurier">Kurier
+                <input type="radio" v-model="dostawa" value="Poczta">Poczta
+                <input type="radio" v-model="dostawa" value="Osobiscie">Osobiscie
+                <select v-model="dostawa">
+                    <option value="" disabled selected hidden>-- wybierz dostawe --</option>
+                    <option value="Kurier">Kurier</option>
+                    <option value="Poczta">Poczta</option>
+                    <option value="Osobiscie">Osobiscie</option>
+                </select>
+                <h4>Sposob dostawy: {{dostawa || 'Nie wybrano'}}</h4>
+            </div>
+            <form v-if="firstStep && secondStep" @submit.prevent="buy">
+                <h2>Krok 3: Podsumowanie i zgoda</h2>
+                <input type="checkbox" v-model="zgoda">Potwierdzam zgodnosc danych
+                <h3>Ilosc {{zestawy}} szt.</h3>
+                <h3>Status: {{zgoda ? 'Gotowe do wyslania' : 'Zaznacz zgode'}}</h3>
+                <button type="submit" :disabled="!zgoda">Zamow zestaw</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: '03. Forms',
+                    tekst: 'koszyk krok po kroku: v-if, v-model - computed - checkbox, radio, range, select',
+                    zestawy: 1,
+                    mysz: false,
+                    laptop: false,
+                    pc: false,
+                    dostawa: '',
+                    zgoda: false
+                };
+            },
+            methods: {
+                buy(){
+                    alert(`zamowienie przyjete!\nilosc: ${zestawy} szt.\ndostawa: ${dostawa}`)
+                }
+            },
+            computed: {
+                firstStep(){
+                    return this.mysz || this.laptop || this.pc
+                },
+                secondStep(){
+                    return this.dostawa!==''
+                },
+                prog(){
+                    if(!this.firstStep){
+                        this.dostawa = ''
+                        this.zgoda = ''
+                    }
+                    return ((this.firstStep) + (this.secondStep) + (this.zgoda))/3*100
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>
